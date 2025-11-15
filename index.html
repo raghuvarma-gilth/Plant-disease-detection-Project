@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Plant Disease Detection — Upload</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --green-1: #e9f6ea;
+      --green-2: #d7f0d7;
+      --accent: #43a047;
+      --accent-dark: #2e7d32;
+      --muted: #586e56;
+      --card: #ffffff;
+    }
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg,var(--green-1), #f6fff6 60%);
+      color:#1f3d2f;
+      -webkit-font-smoothing:antialiased;
+    }
+    .wrap{
+      max-width:960px;
+      margin:40px auto;
+      padding:28px;
+    }
+    header{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      margin-bottom:18px;
+    }
+    header h1{
+      margin:0;
+      font-size:26px;
+      color:var(--accent-dark);
+    }
+    .card{
+      background:var(--card);
+      border-radius:14px;
+      box-shadow:0 6px 22px rgba(32,99,40,0.08);
+      padding:24px;
+    }
+    .intro{
+      display:flex;
+      gap:20px;
+      align-items:center;
+    }
+    .intro p{ margin:0; color:var(--muted); }
+    form{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    input[type=file]{
+      padding:8px;
+      border-radius:8px;
+      border:1px solid #dfefe0;
+      background:#fbfff9;
+    }
+    button{
+      background:var(--accent);
+      color:white;
+      border:none;
+      padding:10px 18px;
+      border-radius:10px;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 12px rgba(67,160,71,0.18);
+    }
+    .hint{ color:#557f49; font-size:13px; margin-top:8px; }
+    .error{ color:#b71c1c; margin-top:12px; font-weight:600; }
+    footer{ margin-top:18px; color:var(--muted); font-size:13px; }
+    .small {
+      display:inline-block;
+      margin-left:8px;
+      font-size:13px;
+      color:#5f6f5f;
+    }
+    /* result snippet when prediction is shown on index page */
+    .result-snippet{
+      margin-top:22px;
+      border-radius:10px;
+      padding:14px;
+      background:var(--green-2);
+      border-left:4px solid var(--accent-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🌿 Plant Disease Detection</h1>
+    </header>
+
+    <div class="card">
+      <div class="intro">
+        <div>
+          <h2 style="margin:0 0 6px 0">Upload a leaf image</h2>
+          <p>Get disease name, confidence and eco-friendly suggestions instantly.</p>
+        </div>
+      </div>
+
+      <form action="/predict" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/*" required />
+        <button type="submit">Predict Disease</button>
+      </form>
+
+      <div class="hint">Tip: Use a clear close-up of the leaf with good lighting.</div>
+
+      {% if error %}
+        <div class="error">{{ error }}</div>
+      {% endif %}
+
+      {% if prediction %}
+        <!-- quick inline result (optional) -->
+        <div class="result-snippet">
+          <strong>Prediction:</strong>
+          <span style="color:var(--accent-dark)">{{ prediction }}</span>
+          {% if warning %}
+            <div style="margin-top:8px; color:#b9770e;"><strong>{{ warning }}</strong></div>
+          {% endif %}
+          <div style="margin-top:10px; white-space:pre-wrap; color:#2b5130;">{{ solution }}</div>
+          <div style="margin-top:12px;"><a href="/"><button style="background:#2e7d32">Upload Another</button></a></div>
+        </div>
+      {% endif %}
+    </div>
+
+    <footer>
+      Built with ❤ — keep plant care simple • <span class="small">Use recommended solutions responsibly</span>
+    </footer>
+  </div>
+</body>
+</html>

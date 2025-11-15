@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Prediction Result — Plant Disease Detection</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --bg:#f4fcef;
+      --card:#ffffff;
+      --accent:#43a047;
+      --accent-2:#2e7d32;
+      --muted:#516b52;
+    }
+    body{ margin:0; font-family:Inter, Arial, sans-serif; background:var(--bg); color:#1f3d2f; }
+    .wrap{ max-width:900px; margin:36px auto; padding:18px; }
+    .header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .header h1{ margin:0; color:var(--accent-2); }
+    .grid{ display:grid; grid-template-columns: 1fr 1fr; gap:20px; align-items:start; }
+    .card{ background:var(--card); padding:18px; border-radius:12px; box-shadow:0 8px 20px rgba(34,99,34,0.06); }
+    .image-box img{ width:100%; height:auto; border-radius:8px; border:3px solid #cfead1; display:block; }
+    .meta { padding-left:6px; }
+    .meta h2{ margin:0 0 6px 0; color:var(--accent-2); }
+    .meta p{ margin:6px 0; color:var(--muted); }
+    .solution { background:#eef9ec; padding:14px; border-radius:8px; border-left:5px solid var(--accent-2); white-space:pre-wrap; }
+    .back { display:inline-block; margin-top:14px; text-decoration:none; color:white; background:var(--accent); padding:10px 14px; border-radius:8px; }
+    .warning { color:#b9770e; font-weight:700; }
+    @media(max-width:760px){
+      .grid{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>🌿 Prediction Result</h1>
+      <a href="/" class="back">⬅ New Prediction</a>
+    </div>
+
+    <div class="grid">
+      <div class="card image-box">
+        <h3 style="margin-top:0">Uploaded Image</h3>
+        {% if image_path %}
+          <img src="{{ image_path }}" alt="Uploaded leaf image">
+        {% else %}
+          <div style="height:250px; display:flex; align-items:center; justify-content:center; color:var(--muted);">
+            No image provided
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="card meta">
+        <h3>Diagnosis</h3>
+        <h2>{{ disease }}</h2>
+        <p><strong>Confidence:</strong> {{ confidence }}%</p>
+
+        {% if warning %}
+          <div class="warning">{{ warning }}</div>
+        {% endif %}
+
+        <h4 style="margin-top:14px">Recommended Treatment</h4>
+        <div class="solution">{{ solution }}</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
